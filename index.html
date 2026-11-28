@@ -83,8 +83,8 @@ a{color:inherit}
 .veil::before{content:"";position:absolute;inset:0;background:linear-gradient(115deg,transparent 30%,rgba(255,255,255,.55) 46%,transparent 60%);background-size:250% 100%;animation:sheen 6s ease-in-out infinite;pointer-events:none}
 @keyframes sheen{0%,100%{background-position:110% 0}50%{background-position:-10% 0}}
 .veil-names{font-family:var(--f-script);font-size:clamp(2.4rem,9vw,3.2rem);line-height:1.1;color:var(--ink)}
-.seal{width:min(170px,46vw);height:auto;aspect-ratio:200/252;overflow:visible;filter:drop-shadow(0 4px 10px rgba(128,80,90,.18));transition:transform .6s cubic-bezier(.3,1.4,.5,1)}
-.veil:hover .seal{transform:scale(1.04)}
+.seal{width:min(270px,68vw);height:auto;aspect-ratio:224/280;overflow:visible;filter:drop-shadow(0 3px 8px rgba(128,80,90,.16));transition:transform .6s cubic-bezier(.3,1.4,.5,1)}
+.veil:hover .seal{transform:scale(1.03)}
 .veil-hint{display:flex;align-items:center;gap:.7rem}
 .veil-hint::before,.veil-hint::after{content:"";width:26px;height:.5px;background:var(--rose)}
 .veil.lift{transform:translateY(-55%) scaleY(.6);opacity:0;filter:blur(6px);pointer-events:none}
@@ -260,54 +260,24 @@ td.yes{color:#5F7351}td.no{color:#9E3D4C}
     <button class="veil" id="veil" type="button" aria-label="Open the invitation">
       <span class="label">You are warmly invited</span>
       <span class="veil-names">Mohamed &amp; Ghada</span>
-      <svg class="seal" viewBox="-100 -128 200 252" aria-hidden="true">
+      <svg class="seal" id="monogram" viewBox="-112 -140 224 280" aria-hidden="true">
         <defs>
-          <linearGradient id="roseGold" x1="0" y1="0" x2="1" y2="1">
-            <stop offset="0" stop-color="#8E5A60"/><stop offset=".32" stop-color="#C4968A"/><stop offset=".5" stop-color="#E4C0AB"/><stop offset=".68" stop-color="#B9847C"/><stop offset="1" stop-color="#7E4B54"/>
+          <!-- polished rose-gold: several soft highlights so the engraving reads as metal foil -->
+          <linearGradient id="roseGold" gradientUnits="userSpaceOnUse" x1="-112" y1="-140" x2="112" y2="140">
+            <stop offset="0" stop-color="#7E4B54"/><stop offset=".18" stop-color="#B9847C"/><stop offset=".32" stop-color="#E9C8B3"/><stop offset=".46" stop-color="#A8737A"/><stop offset=".6" stop-color="#E2BCA7"/><stop offset=".78" stop-color="#9C676D"/><stop offset=".9" stop-color="#D4AA98"/><stop offset="1" stop-color="#7E4B54"/>
           </linearGradient>
-          <g id="monoHalf" fill="none" stroke="url(#roseGold)" stroke-linecap="round" stroke-linejoin="round">
-            <!-- side cartouche: two C-scrolls and an acanthus leaf -->
-            <path d="M-57-12C-70-16-80-30-76-44C-73-54-61-55-59-47C-57-41-64-38-67-42" stroke-width="1.3"/>
-            <path d="M-57 12C-70 16-80 30-76 44C-73 54-61 55-59 47C-57 41-64 38-67 42" stroke-width="1.3"/>
-            <path d="M-58 0C-66-7-76-6-86 0C-76 6-66 7-58 0Z" stroke-width="1"/>
-            <path d="M-61 0H-80" stroke-width=".5"/>
-            <path d="M-70-22C-78-18-80-10-77-5M-70 22C-78 18-80 10-77 5" stroke-width=".7"/>
-            <!-- upper corner flourish -->
-            <path d="M-44-60C-56-66-66-78-60-88C-56-95-46-92-47-85C-48-80-54-81-54-84" stroke-width="1.2"/>
-            <path d="M-46-64C-56-60-64-62-71-69C-62-71-54-70-46-64Z" stroke-width=".8"/>
-            <!-- lower corner flourish -->
-            <path d="M-44 60C-58 64-70 76-64 88C-60 95-49 93-50 86C-51 81-57 82-57 85" stroke-width="1.2"/>
-            <path d="M-46 64C-56 60-64 62-71 69C-62 71-54 70-46 64Z" stroke-width=".8"/>
-            <!-- crest scrolls -->
-            <path d="M0-82C-8-90-20-92-26-86C-31-81-26-74-20-77C-16-79-18-84-22-83" stroke-width="1.1"/>
-            <path d="M-5-88C-13-101-29-104-36-96C-40-91-37-86-32-88" stroke-width=".8"/>
-            <path d="M0-97C-6-101-12-101-16-97" stroke-width=".7"/>
-            <!-- base scrolls -->
-            <path d="M0 82C-8 88-20 90-26 84C-31 79-25 73-20 77C-17 79-19 83-22 82" stroke-width="1.1"/>
-            <path d="M-14 99C-22 104-30 102-34 96" stroke-width=".8"/>
-            <circle cx="-64" cy="-24" r="1" fill="url(#roseGold)" stroke="none"/>
-            <circle cx="-64" cy="24" r="1" fill="url(#roseGold)" stroke="none"/>
-          </g>
+          <linearGradient id="inkRose" x1="0" y1="0" x2="1" y2="1">
+            <stop offset="0" stop-color="#5E3039"/><stop offset=".5" stop-color="#8C5562"/><stop offset="1" stop-color="#5E3039"/>
+          </linearGradient>
+          <radialGradient id="ovalGlow" cx="50%" cy="42%" r="65%">
+            <stop offset="0" stop-color="#FFFFFF" stop-opacity=".95"/><stop offset="1" stop-color="#F7E8E4" stop-opacity=".6"/>
+          </radialGradient>
         </defs>
-        <!-- oval frame -->
-        <ellipse rx="58" ry="80" fill="rgba(255,253,251,.55)" stroke="url(#roseGold)" stroke-width="1.3"/>
-        <ellipse rx="54" ry="76" fill="none" stroke="url(#roseGold)" stroke-width=".5"/>
-        <use href="#monoHalf"/>
-        <use href="#monoHalf" transform="scale(-1 1)"/>
-        <!-- crest finial -->
-        <g fill="none" stroke="url(#roseGold)" stroke-linecap="round">
-          <path d="M0-84C-5-94-5-104 0-114C5-104 5-94 0-84Z" stroke-width="1"/>
-          <path d="M0-88V-108" stroke-width=".5"/>
-          <circle cy="-119" r="2.2" fill="url(#roseGold)" stroke="none"/>
-          <!-- base shell -->
-          <path d="M-14 98C-10 86 10 86 14 98C8 106-8 106-14 98Z" stroke-width="1"/>
-          <path d="M0 88V105M-6 89L-9 103M6 89L9 103M-11 92L-13 100M11 92L13 100" stroke-width=".5"/>
-          <circle cy="111" r="1.8" fill="url(#roseGold)" stroke="none"/>
-        </g>
-        <!-- intertwined initials -->
-        <g font-family="Imperial Script, Pinyon Script, cursive" font-size="74" text-anchor="middle" fill="#80505A">
-          <text x="-11" y="14">M</text>
-          <text x="13" y="34" fill="#9A6470">G</text>
+        <ellipse rx="54" ry="72" fill="url(#ovalGlow)"/>
+        <g id="monoFrame"></g>
+        <g id="monoInit" font-family="Imperial Script, Pinyon Script, cursive" font-size="80" fill="url(#inkRose)" transform="translate(-34 14)">
+          <text id="iniM" x="0" y="0">M</text>
+          <text id="iniG" x="30" y="14">G</text>
         </g>
       </svg>
       <span class="label veil-hint">Tap to open</span>
@@ -500,6 +470,140 @@ td.yes{color:#5F7351}td.no{color:#9E3D4C}
     for (let s = 0; s < count; s++) branch(ox, oy, base + (s - (count - 1) / 2) * (spread / (count - 1)) + (r() - .5) * .15, len * (.8 + r() * .4), DEPTH);
   }
   document.querySelectorAll("svg[data-seed]").forEach(spray);
+
+  /* ---------- monogram: engraved baroque cartouche with interlaced M & G ----------
+     Every scroll and leaf is a calligraphic ribbon (thick-to-thin), and the frame is drawn
+     once for the left half and mirrored, so it is perfectly symmetrical. */
+  (function monogram(){
+    const frame = $("monoFrame");
+    if (!frame) return;
+    const f = n => n.toFixed(2);
+    const cubic = (p0, p1, p2, p3, n = 40) => { const o = []; for (let i = 0; i <= n; i++) { const t = i / n, u = 1 - t; o.push([u*u*u*p0[0] + 3*u*u*t*p1[0] + 3*u*t*t*p2[0] + t*t*t*p3[0], u*u*u*p0[1] + 3*u*u*t*p1[1] + 3*u*t*t*p2[1] + t*t*t*p3[1]]); } return o; };
+    // continue a curve into an inward spiral (dir +1 clockwise, -1 counter-clockwise on screen)
+    const curl = (pts, r, turns, dir) => {
+      const n = pts.length; let [x, y] = pts[n-1]; const [px, py] = pts[n-2];
+      let a = Math.atan2(y - py, x - px); const dA = Math.PI / 18; let step = r * dA; const out = pts.slice();
+      for (let i = 0, N = Math.round(turns * 36); i < N; i++) { a += dir * dA; step *= .968; x += Math.cos(a) * step; y += Math.sin(a) * step; out.push([x, y]); }
+      return out;
+    };
+    const prof = stops => t => { for (let i = 1; i < stops.length; i++) if (t <= stops[i][0]) { const [t0, w0] = stops[i-1], [t1, w1] = stops[i]; return w0 + (w1 - w0) * ((t - t0) / ((t1 - t0) || 1)); } return stops[stops.length-1][1]; };
+    // a filled ribbon around a centre-line, width given by profile(t), t = arc length 0..1
+    const ribbon = (pts, pf) => {
+      const n = pts.length, L = [], R = [], s = [0];
+      for (let i = 1; i < n; i++) s.push(s[i-1] + Math.hypot(pts[i][0] - pts[i-1][0], pts[i][1] - pts[i-1][1]));
+      const tot = s[n-1] || 1;
+      for (let i = 0; i < n; i++) {
+        const a = pts[Math.max(0, i-1)], b = pts[Math.min(n-1, i+1)];
+        let dx = b[0] - a[0], dy = b[1] - a[1]; const l = Math.hypot(dx, dy) || 1; dx /= l; dy /= l;
+        const hw = Math.max(0, pf(s[i] / tot)) / 2;
+        L.push([pts[i][0] - dy*hw, pts[i][1] + dx*hw]); R.push([pts[i][0] + dy*hw, pts[i][1] - dx*hw]);
+      }
+      return "M" + L.concat(R.reverse()).map(p => f(p[0]) + " " + f(p[1])).join("L") + "Z";
+    };
+    const add = d => frame.appendChild(mk("path", {d, fill: "url(#roseGold)", "fill-rule": "evenodd"}));
+    const dot = (x, y, r) => frame.appendChild(mk("circle", {cx: f(x), cy: f(y), r: f(r), fill: "url(#roseGold)"}));
+    const mirror = pts => pts.map(([x, y]) => [-x, y]);
+
+    // engraved C-scroll: a hollow double-line band that closes into a solid spiral
+    const K = 1.2;   // overall line weight
+    const scroll = (pts, w) => (w *= K, ribbon(pts, prof([[0, .5], [.14, w], [.5, w*.82], [.74, 1.15], [1, .25]])) + " " +
+                               ribbon(pts, prof([[0, 0], [.08, 0], [.2, w*.5], [.44, w*.38], [.58, 0], [1, 0]])));
+    // acanthus leaf: full scalloped outline, hollow centre, fine vein
+    const leaf = (pts, w, lobes) => (w *= K, ribbon(pts, t => .3 + w * Math.pow(Math.sin(Math.PI * Math.min(1, t * 1.08)), .7) * (.66 + .34 * Math.abs(Math.cos(t * Math.PI * lobes)))) + " " +
+                                    ribbon(pts, t => t < .1 || t > .8 ? 0 : w * .48 * Math.pow(Math.sin(Math.PI * (t - .1) / .7), 1.1)));
+    const vein = pts => ribbon(pts, prof([[0, .6], [.6, .32], [.8, 0], [1, 0]]));
+    const tendril = (pts, w) => (w *= K, ribbon(pts, prof([[0, w], [.55, w*.75], [1, .16]])));
+    // small six-petal rosette that hides the joints, like a jewel set in the frame
+    const rosette = (x, y, r) => {
+      for (let i = 0; i < 6; i++) {
+        const a = i * 60 * Math.PI / 180, cx = x + Math.cos(a) * r * .62, cy = y + Math.sin(a) * r * .62;
+        frame.appendChild(mk("ellipse", {cx: f(cx), cy: f(cy), rx: f(r * .34), ry: f(r * .58), transform: `rotate(${(i * 60 + 90)} ${f(cx)} ${f(cy)})`, fill: "url(#roseGold)"}));
+      }
+      frame.appendChild(mk("circle", {cx: f(x), cy: f(y), r: f(r * .42), fill: "#FFF8F5"}));
+      dot(x, y, r * .26);
+    };
+
+    const half = [];   // [kind, centre-line, width, lobes] for the left half
+    // side cartouche: two engraved C-scrolls, a scalloped leaf between them, fine tendrils
+    half.push(["scroll", curl(cubic([-54, -6], [-66, -8], [-77, -18], [-74, -33]), 7, 1.15, 1), 3.4]);
+    half.push(["scroll", curl(cubic([-54, 6], [-66, 8], [-77, 18], [-74, 33]), 7, 1.15, -1), 3.4]);
+    half.push(["leaf", curl(cubic([-56, 0], [-66, -4], [-79, -5], [-91, 1]), 3, .85, -1), 8, 3]);
+    half.push(["tendril", curl(cubic([-66, -14], [-74, -13], [-83, -17], [-87, -25]), 3.2, 1, 1), 1.15]);
+    half.push(["tendril", curl(cubic([-66, 14], [-74, 13], [-83, 17], [-87, 25]), 3.2, 1, -1), 1.15]);
+    // shoulders
+    half.push(["scroll", curl(cubic([-36, -56], [-48, -62], [-60, -68], [-64, -84]), 6, 1.1, 1), 3]);
+    half.push(["leaf", curl(cubic([-40, -59], [-52, -58], [-64, -60], [-75, -68]), 2.6, .85, 1), 7, 2.5]);
+    half.push(["scroll", curl(cubic([-36, 56], [-48, 62], [-58, 70], [-61, 86]), 6, 1.1, -1), 3]);
+    half.push(["leaf", curl(cubic([-40, 59], [-52, 58], [-64, 61], [-74, 69]), 2.6, .85, -1), 7, 2.5]);
+    // small curls that hug the oval between the side cartouche and the shoulders
+    half.push(["tendril", curl(cubic([-53, -17], [-58, -26], [-58, -36], [-54, -44]), 2.6, 1, -1), 1]);
+    half.push(["tendril", curl(cubic([-53, 17], [-58, 26], [-58, 36], [-54, 44]), 2.6, 1, 1), 1]);
+    // crest: a scroll, a leaf, and a short fleur leaf beside the centre palmette
+    half.push(["scroll", curl(cubic([-3, -73], [-10, -84], [-22, -89], [-33, -85]), 5, 1.1, -1), 2.8]);
+    half.push(["leaf", curl(cubic([-2, -78], [-5, -92], [-13, -101], [-25, -105]), 2.4, .85, -1), 6, 2.5]);
+    half.push(["leaf", curl(cubic([-1, -84], [-4, -92], [-7, -98], [-12, -103]), 1.8, .8, -1), 3.6, 1.5]);
+    // base
+    half.push(["scroll", curl(cubic([-5, 72], [-12, 81], [-22, 86], [-32, 83]), 5, 1.1, 1), 2.8]);
+    half.push(["leaf", curl(cubic([-7, 76], [-15, 85], [-25, 91], [-36, 93]), 2.4, .85, 1), 6, 2.5]);
+
+    // oval: fine outer hairline, main ring, inner ring and a ring of tiny beads
+    [[56.5, 74.5, .35], [54, 72, 1.5], [50.5, 68.5, .5]].forEach(([rx, ry, w]) =>
+      frame.appendChild(mk("ellipse", {rx, ry, fill: "none", stroke: "url(#roseGold)", "stroke-width": w})));
+    for (let a = 0; a < 360; a += 7.5) { const r = a * Math.PI / 180; dot(Math.cos(r) * 47.4, Math.sin(r) * 65.4, .55); }
+
+    for (const side of [p => p, mirror]) {
+      for (const [kind, pts, w, lobes] of half) {
+        const P = side(pts);
+        if (kind === "scroll") add(scroll(P, w));
+        else if (kind === "leaf") { add(leaf(P, w, lobes)); add(vein(P)); }
+        else add(tendril(P, w));
+      }
+      // beads beside the side leaves, rosettes over the joints
+      const sx = x => side === mirror ? -x : x;
+      [[-63, -23, .95], [-63, 23, .95], [-68, -50, .8], [-68, 50, .8]].forEach(([x, y, r]) => dot(sx(x), y, r));
+      rosette(sx(-55.5), 0, 4.6);
+      rosette(sx(-37.5), -58, 3.4);
+      rosette(sx(-37.5), 58, 3.4);
+    }
+    rosette(0, -73.5, 3.6);
+
+    // crest palmette and bead finial
+    const crest = cubic([0, -77.5], [0, -89], [0, -101], [0, -115]);
+    add(leaf(crest, 7.5, 2)); add(vein(crest));
+    dot(0, -120, 1.8); dot(0, -124.6, 1.15); dot(0, -128.2, .7);
+    // base shell: a fan of tapered rays with a scalloped edge, then a pendant drop
+    const tips = [];
+    for (let k = -3; k <= 3; k++) {
+      const ang = (90 + k * 14) * Math.PI / 180, len = 15 - Math.abs(k) * .8;
+      const p0 = [0, 78.5], p1 = [Math.cos(ang) * len, 78.5 + Math.sin(ang) * len];
+      tips.push(p1);
+      add(ribbon(cubic(p0, [p0[0] + (p1[0]-p0[0])*.33, p0[1] + (p1[1]-p0[1])*.33], [p0[0] + (p1[0]-p0[0])*.66, p0[1] + (p1[1]-p0[1])*.66], p1, 12), prof([[0, .3], [.55, 1.5], [1, .35]])));
+    }
+    let edge = "M" + f(tips[0][0]) + " " + f(tips[0][1]);
+    for (let i = 1; i < tips.length; i++) { const a = tips[i-1], b = tips[i]; edge += "Q" + f((a[0]+b[0])/2) + " " + f((a[1]+b[1])/2 + 2.6) + " " + f(b[0]) + " " + f(b[1]); }
+    frame.appendChild(mk("path", {d: edge, fill: "none", stroke: "url(#roseGold)", "stroke-width": ".7", "stroke-linecap": "round"}));
+    dot(0, 98.5, 1.7); dot(0, 103, 1.1); dot(0, 106.6, .7);
+
+    // interlaced initials, centred on their real ink (not the font's line box)
+    const M = $("iniM"), G = $("iniG"), grp = $("monoInit");
+    function placeInitials(){
+      const c = document.createElement("canvas").getContext("2d");
+      if (!c || !c.measureText) return;
+      c.font = '80px "Imperial Script", "Pinyon Script", cursive';
+      const ink = ch => { const m = c.measureText(ch); return {l: -m.actualBoundingBoxLeft, r: m.actualBoundingBoxRight, t: -m.actualBoundingBoxAscent, b: m.actualBoundingBoxDescent}; };
+      const m = ink("M"), g = ink("G");
+      if (!(m.r - m.l > 0) || !(g.r - g.l > 0)) return;
+      const gx = m.l + (m.r - m.l) * .46 - g.l;      // G's left edge starts at M's middle, so the letters weave
+      const gy = (m.b - m.t) * .16;                   // and G sits a little lower
+      const L = Math.min(m.l, gx + g.l), R = Math.max(m.r, gx + g.r), T = Math.min(m.t, gy + g.t), B = Math.max(m.b, gy + g.b);
+      const s = Math.min(90 / (R - L), 116 / (B - T));
+      M.setAttribute("x", "0"); M.setAttribute("y", "0");
+      G.setAttribute("x", f(gx)); G.setAttribute("y", f(gy));
+      grp.setAttribute("transform", `scale(${s.toFixed(3)}) translate(${f(-(L + R) / 2)} ${f(-(T + B) / 2)})`);
+    }
+    placeInitials();
+    if (document.fonts && document.fonts.load) document.fonts.load('80px "Imperial Script"').then(placeInitials).catch(() => {});
+  })();
 
   /* ---------- the veil ---------- */
   const veil = $("veil"), card = $("card");
