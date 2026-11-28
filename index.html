@@ -83,7 +83,7 @@ a{color:inherit}
 .veil::before{content:"";position:absolute;inset:0;background:linear-gradient(115deg,transparent 30%,rgba(255,255,255,.55) 46%,transparent 60%);background-size:250% 100%;animation:sheen 6s ease-in-out infinite;pointer-events:none}
 @keyframes sheen{0%,100%{background-position:110% 0}50%{background-position:-10% 0}}
 .veil-names{font-family:var(--f-script);font-size:clamp(2.4rem,9vw,3.2rem);line-height:1.1;color:var(--ink)}
-.seal{width:min(270px,68vw);height:auto;aspect-ratio:224/280;overflow:visible;filter:drop-shadow(0 3px 8px rgba(128,80,90,.16));transition:transform .6s cubic-bezier(.3,1.4,.5,1)}
+.seal{width:min(300px,72vw);height:auto;aspect-ratio:774/1030;overflow:visible;filter:drop-shadow(0 3px 8px rgba(128,80,90,.16));transition:transform .6s cubic-bezier(.3,1.4,.5,1)}
 .veil:hover .seal{transform:scale(1.03)}
 .veil-hint{display:flex;align-items:center;gap:.7rem}
 .veil-hint::before,.veil-hint::after{content:"";width:26px;height:.5px;background:var(--rose)}
@@ -260,25 +260,29 @@ td.yes{color:#5F7351}td.no{color:#9E3D4C}
     <button class="veil" id="veil" type="button" aria-label="Open the invitation">
       <span class="label">You are warmly invited</span>
       <span class="veil-names">Mohamed &amp; Ghada</span>
-      <svg class="seal" id="monogram" viewBox="-112 -140 224 280" aria-hidden="true">
+      <svg class="seal" id="monogram" viewBox="240 112 774 1030" aria-hidden="true">
         <defs>
-          <!-- polished rose-gold: several soft highlights so the engraving reads as metal foil -->
-          <linearGradient id="roseGold" gradientUnits="userSpaceOnUse" x1="-112" y1="-140" x2="112" y2="140">
-            <stop offset="0" stop-color="#7E4B54"/><stop offset=".18" stop-color="#B9847C"/><stop offset=".32" stop-color="#E9C8B3"/><stop offset=".46" stop-color="#A8737A"/><stop offset=".6" stop-color="#E2BCA7"/><stop offset=".78" stop-color="#9C676D"/><stop offset=".9" stop-color="#D4AA98"/><stop offset="1" stop-color="#7E4B54"/>
+          <linearGradient id="rg" gradientUnits="userSpaceOnUse" x1="250" y1="130" x2="1004" y2="1124">
+            <stop offset="0" stop-color="#8A5560"/><stop offset=".22" stop-color="#B07E7A"/><stop offset=".38" stop-color="#CFA392"/><stop offset=".55" stop-color="#9C6670"/><stop offset=".72" stop-color="#C79B8C"/><stop offset="1" stop-color="#8A5560"/>
           </linearGradient>
-          <linearGradient id="inkRose" x1="0" y1="0" x2="1" y2="1">
-            <stop offset="0" stop-color="#5E3039"/><stop offset=".5" stop-color="#8C5562"/><stop offset="1" stop-color="#5E3039"/>
+          <linearGradient id="wine" gradientUnits="userSpaceOnUse" x1="0" y1="130" x2="0" y2="1124">
+            <stop offset="0" stop-color="#8A3446"/><stop offset=".5" stop-color="#6E2636"/><stop offset="1" stop-color="#8A3446"/>
           </linearGradient>
-          <radialGradient id="ovalGlow" cx="50%" cy="42%" r="65%">
-            <stop offset="0" stop-color="#FFFFFF" stop-opacity=".95"/><stop offset="1" stop-color="#F7E8E4" stop-opacity=".6"/>
-          </radialGradient>
+          <linearGradient id="inkT" gradientUnits="userSpaceOnUse" x1="180" y1="88" x2="328" y2="184">
+            <stop offset="0" stop-color="#6A3742"/><stop offset=".5" stop-color="#94606A"/><stop offset="1" stop-color="#6A3742"/>
+          </linearGradient>
+          <linearGradient id="ink" gradientUnits="userSpaceOnUse" x1="450" y1="470" x2="800" y2="790">
+            <stop offset="0" stop-color="#6A3742"/><stop offset=".5" stop-color="#94606A"/><stop offset="1" stop-color="#6A3742"/>
+          </linearGradient>
+          <!-- pressed-paper finish: soft light edge below, faint shadow above, like the letterpress original -->
+          <filter id="press" x="-5%" y="-5%" width="110%" height="110%">
+            <feGaussianBlur in="SourceAlpha" stdDeviation="1.1" result="b"/>
+            <feOffset in="b" dx="1.6" dy="2.2" result="o1"/><feFlood flood-color="#FFFFFF" flood-opacity=".85"/><feComposite in2="o1" operator="in" result="hi"/>
+            <feOffset in="b" dx="-1.2" dy="-1.6" result="o2"/><feFlood flood-color="#4A1E28" flood-opacity=".28"/><feComposite in2="o2" operator="in" result="sh"/>
+            <feMerge><feMergeNode in="hi"/><feMergeNode in="sh"/><feMergeNode in="SourceGraphic"/></feMerge>
+          </filter>
+          <filter id="pressFine" x="-5%" y="-5%" width="110%" height="110%"><feGaussianBlur in="SourceAlpha" stdDeviation=".55" result="b"/><feOffset in="b" dx="1" dy="1.3" result="o1"/><feFlood flood-color="#FFFFFF" flood-opacity=".8"/><feComposite in2="o1" operator="in" result="hi"/><feOffset in="b" dx="-.7" dy="-.9" result="o2"/><feFlood flood-color="#4A1E28" flood-opacity=".22"/><feComposite in2="o2" operator="in" result="sh"/><feMerge><feMergeNode in="hi"/><feMergeNode in="sh"/><feMergeNode in="SourceGraphic"/></feMerge></filter>
         </defs>
-        <ellipse rx="54" ry="72" fill="url(#ovalGlow)"/>
-        <g id="monoFrame"></g>
-        <g id="monoInit" font-family="Imperial Script, Pinyon Script, cursive" font-size="80" fill="url(#inkRose)" transform="translate(-34 14)">
-          <text id="iniM" x="0" y="0">M</text>
-          <text id="iniG" x="30" y="14">G</text>
-        </g>
       </svg>
       <span class="label veil-hint">Tap to open</span>
     </button>
@@ -471,138 +475,90 @@ td.yes{color:#5F7351}td.no{color:#9E3D4C}
   }
   document.querySelectorAll("svg[data-seed]").forEach(spray);
 
-  /* ---------- monogram: engraved baroque cartouche with interlaced M & G ----------
-     Every scroll and leaf is a calligraphic ribbon (thick-to-thin), and the frame is drawn
-     once for the left half and mirrored, so it is perfectly symmetrical. */
-  (function monogram(){
-    const frame = $("monoFrame");
-    if (!frame) return;
-    const f = n => n.toFixed(2);
-    const cubic = (p0, p1, p2, p3, n = 40) => { const o = []; for (let i = 0; i <= n; i++) { const t = i / n, u = 1 - t; o.push([u*u*u*p0[0] + 3*u*u*t*p1[0] + 3*u*t*t*p2[0] + t*t*t*p3[0], u*u*u*p0[1] + 3*u*u*t*p1[1] + 3*u*t*t*p2[1] + t*t*t*p3[1]]); } return o; };
-    // continue a curve into an inward spiral (dir +1 clockwise, -1 counter-clockwise on screen)
-    const curl = (pts, r, turns, dir) => {
-      const n = pts.length; let [x, y] = pts[n-1]; const [px, py] = pts[n-2];
-      let a = Math.atan2(y - py, x - px); const dA = Math.PI / 18; let step = r * dA; const out = pts.slice();
-      for (let i = 0, N = Math.round(turns * 36); i < N; i++) { a += dir * dA; step *= .968; x += Math.cos(a) * step; y += Math.sin(a) * step; out.push([x, y]); }
-      return out;
-    };
-    const prof = stops => t => { for (let i = 1; i < stops.length; i++) if (t <= stops[i][0]) { const [t0, w0] = stops[i-1], [t1, w1] = stops[i]; return w0 + (w1 - w0) * ((t - t0) / ((t1 - t0) || 1)); } return stops[stops.length-1][1]; };
-    // a filled ribbon around a centre-line, width given by profile(t), t = arc length 0..1
-    const ribbon = (pts, pf) => {
-      const n = pts.length, L = [], R = [], s = [0];
-      for (let i = 1; i < n; i++) s.push(s[i-1] + Math.hypot(pts[i][0] - pts[i-1][0], pts[i][1] - pts[i-1][1]));
-      const tot = s[n-1] || 1;
-      for (let i = 0; i < n; i++) {
-        const a = pts[Math.max(0, i-1)], b = pts[Math.min(n-1, i+1)];
-        let dx = b[0] - a[0], dy = b[1] - a[1]; const l = Math.hypot(dx, dy) || 1; dx /= l; dy /= l;
-        const hw = Math.max(0, pf(s[i] / tot)) / 2;
-        L.push([pts[i][0] - dy*hw, pts[i][1] + dx*hw]); R.push([pts[i][0] + dy*hw, pts[i][1] - dx*hw]);
-      }
-      return "M" + L.concat(R.reverse()).map(p => f(p[0]) + " " + f(p[1])).join("L") + "Z";
-    };
-    const add = d => frame.appendChild(mk("path", {d, fill: "url(#roseGold)", "fill-rule": "evenodd"}));
-    const dot = (x, y, r) => frame.appendChild(mk("circle", {cx: f(x), cy: f(y), r: f(r), fill: "url(#roseGold)"}));
-    const mirror = pts => pts.map(([x, y]) => [-x, y]);
-
-    // engraved C-scroll: a hollow double-line band that closes into a solid spiral
-    const K = 1.2;   // overall line weight
-    const scroll = (pts, w) => (w *= K, ribbon(pts, prof([[0, .5], [.14, w], [.5, w*.82], [.74, 1.15], [1, .25]])) + " " +
-                               ribbon(pts, prof([[0, 0], [.08, 0], [.2, w*.5], [.44, w*.38], [.58, 0], [1, 0]])));
-    // acanthus leaf: full scalloped outline, hollow centre, fine vein
-    const leaf = (pts, w, lobes) => (w *= K, ribbon(pts, t => .3 + w * Math.pow(Math.sin(Math.PI * Math.min(1, t * 1.08)), .7) * (.66 + .34 * Math.abs(Math.cos(t * Math.PI * lobes)))) + " " +
-                                    ribbon(pts, t => t < .1 || t > .8 ? 0 : w * .48 * Math.pow(Math.sin(Math.PI * (t - .1) / .7), 1.1)));
-    const vein = pts => ribbon(pts, prof([[0, .6], [.6, .32], [.8, 0], [1, 0]]));
-    const tendril = (pts, w) => (w *= K, ribbon(pts, prof([[0, w], [.55, w*.75], [1, .16]])));
-    // small six-petal rosette that hides the joints, like a jewel set in the frame
-    const rosette = (x, y, r) => {
-      for (let i = 0; i < 6; i++) {
-        const a = i * 60 * Math.PI / 180, cx = x + Math.cos(a) * r * .62, cy = y + Math.sin(a) * r * .62;
-        frame.appendChild(mk("ellipse", {cx: f(cx), cy: f(cy), rx: f(r * .34), ry: f(r * .58), transform: `rotate(${(i * 60 + 90)} ${f(cx)} ${f(cy)})`, fill: "url(#roseGold)"}));
-      }
-      frame.appendChild(mk("circle", {cx: f(x), cy: f(y), r: f(r * .42), fill: "#FFF8F5"}));
-      dot(x, y, r * .26);
-    };
-
-    const half = [];   // [kind, centre-line, width, lobes] for the left half
-    // side cartouche: two engraved C-scrolls, a scalloped leaf between them, fine tendrils
-    half.push(["scroll", curl(cubic([-54, -6], [-66, -8], [-77, -18], [-74, -33]), 7, 1.15, 1), 3.4]);
-    half.push(["scroll", curl(cubic([-54, 6], [-66, 8], [-77, 18], [-74, 33]), 7, 1.15, -1), 3.4]);
-    half.push(["leaf", curl(cubic([-56, 0], [-66, -4], [-79, -5], [-91, 1]), 3, .85, -1), 8, 3]);
-    half.push(["tendril", curl(cubic([-66, -14], [-74, -13], [-83, -17], [-87, -25]), 3.2, 1, 1), 1.15]);
-    half.push(["tendril", curl(cubic([-66, 14], [-74, 13], [-83, 17], [-87, 25]), 3.2, 1, -1), 1.15]);
-    // shoulders
-    half.push(["scroll", curl(cubic([-36, -56], [-48, -62], [-60, -68], [-64, -84]), 6, 1.1, 1), 3]);
-    half.push(["leaf", curl(cubic([-40, -59], [-52, -58], [-64, -60], [-75, -68]), 2.6, .85, 1), 7, 2.5]);
-    half.push(["scroll", curl(cubic([-36, 56], [-48, 62], [-58, 70], [-61, 86]), 6, 1.1, -1), 3]);
-    half.push(["leaf", curl(cubic([-40, 59], [-52, 58], [-64, 61], [-74, 69]), 2.6, .85, -1), 7, 2.5]);
-    // small curls that hug the oval between the side cartouche and the shoulders
-    half.push(["tendril", curl(cubic([-53, -17], [-58, -26], [-58, -36], [-54, -44]), 2.6, 1, -1), 1]);
-    half.push(["tendril", curl(cubic([-53, 17], [-58, 26], [-58, 36], [-54, 44]), 2.6, 1, 1), 1]);
-    // crest: a scroll, a leaf, and a short fleur leaf beside the centre palmette
-    half.push(["scroll", curl(cubic([-3, -73], [-10, -84], [-22, -89], [-33, -85]), 5, 1.1, -1), 2.8]);
-    half.push(["leaf", curl(cubic([-2, -78], [-5, -92], [-13, -101], [-25, -105]), 2.4, .85, -1), 6, 2.5]);
-    half.push(["leaf", curl(cubic([-1, -84], [-4, -92], [-7, -98], [-12, -103]), 1.8, .8, -1), 3.6, 1.5]);
-    // base
-    half.push(["scroll", curl(cubic([-5, 72], [-12, 81], [-22, 86], [-32, 83]), 5, 1.1, 1), 2.8]);
-    half.push(["leaf", curl(cubic([-7, 76], [-15, 85], [-25, 91], [-36, 93]), 2.4, .85, 1), 6, 2.5]);
-
-    // oval: fine outer hairline, main ring, inner ring and a ring of tiny beads
-    [[56.5, 74.5, .35], [54, 72, 1.5], [50.5, 68.5, .5]].forEach(([rx, ry, w]) =>
-      frame.appendChild(mk("ellipse", {rx, ry, fill: "none", stroke: "url(#roseGold)", "stroke-width": w})));
-    for (let a = 0; a < 360; a += 7.5) { const r = a * Math.PI / 180; dot(Math.cos(r) * 47.4, Math.sin(r) * 65.4, .55); }
-
-    for (const side of [p => p, mirror]) {
-      for (const [kind, pts, w, lobes] of half) {
-        const P = side(pts);
-        if (kind === "scroll") add(scroll(P, w));
-        else if (kind === "leaf") { add(leaf(P, w, lobes)); add(vein(P)); }
-        else add(tendril(P, w));
-      }
-      // beads beside the side leaves, rosettes over the joints
-      const sx = x => side === mirror ? -x : x;
-      [[-63, -23, .95], [-63, 23, .95], [-68, -50, .8], [-68, 50, .8]].forEach(([x, y, r]) => dot(sx(x), y, r));
-      rosette(sx(-55.5), 0, 4.6);
-      rosette(sx(-37.5), -58, 3.4);
-      rosette(sx(-37.5), 58, 3.4);
+  /* ---------- monogram: the couple's fleur-de-lis cartouche with M G traced from their photo ---------- */
+  (function(){
+    const f = n => (+n).toFixed(2);
+    /* ---------- curve helpers ---------- */
+    // Catmull-Rom through measured points -> dense polyline
+    const smooth = (P, n = 10) => { const o = []; for (let i = 0; i < P.length - 1; i++) { const p0 = P[Math.max(0, i-1)], p1 = P[i], p2 = P[i+1], p3 = P[Math.min(P.length-1, i+2)]; for (let k = 0; k < n; k++) { const t = k / n, t2 = t*t, t3 = t2*t; o.push([0, 1].map(j => .5 * ((2*p1[j]) + (-p0[j] + p2[j]) * t + (2*p0[j] - 5*p1[j] + 4*p2[j] - p3[j]) * t2 + (-p0[j] + 3*p1[j] - 3*p2[j] + p3[j]) * t3))); } } o.push(P[P.length-1]); return o; };
+    const prof = st => t => { for (let i = 1; i < st.length; i++) if (t <= st[i][0]) { const [a, w0] = st[i-1], [b, w1] = st[i]; return w0 + (w1 - w0) * ((t - a) / ((b - a) || 1)); } return st[st.length-1][1]; };
+    const ribbon = (pts, pf) => { const n = pts.length, L = [], R = [], s = [0]; for (let i = 1; i < n; i++) s.push(s[i-1] + Math.hypot(pts[i][0] - pts[i-1][0], pts[i][1] - pts[i-1][1])); const T = s[n-1] || 1; for (let i = 0; i < n; i++) { const a = pts[Math.max(0, i-1)], b = pts[Math.min(n-1, i+1)]; let dx = b[0] - a[0], dy = b[1] - a[1]; const l = Math.hypot(dx, dy) || 1; dx /= l; dy /= l; const h = Math.max(0, pf(s[i] / T)) / 2; L.push([pts[i][0] - dy*h, pts[i][1] + dx*h]); R.push([pts[i][0] + dy*h, pts[i][1] - dx*h]); } return "M" + L.concat(R.reverse()).map(p => f(p[0]) + " " + f(p[1])).join("L") + "Z"; };
+    // symmetric spear from a (position along axis, half-width) profile; axis "y" = vertical, "x" = horizontal
+    const spear = (profile, axis, c) => { const sm = smooth(profile, 6); const A = sm.map(([u, h]) => axis === "y" ? [c - h, u] : [u, c - h]); const B = sm.map(([u, h]) => axis === "y" ? [c + h, u] : [u, c + h]).reverse(); return "M" + A.concat(B).map(p => f(p[0]) + " " + f(p[1])).join("L") + "Z"; };
+  
+    const CX = 627, CY = 627;   // the reference is drawn around the centre of its 1254px square
+    const GOLD = "url(#rg)", WINE = "url(#wine)";
+  
+    /* ---------- one quarter (top-left), traced from the reference at 1:1 ---------- */
+    function quarter(){
+      const g = mk("g", {});
+      const path = (d, fill) => g.appendChild(mk("path", {d, fill}));
+      const circ = (x, y, r, fill) => g.appendChild(mk("circle", {cx: x, cy: y, r, fill}));
+      // frame: heavy outer line and fine inner line, ogee top ending in a point, stepped shoulder, inward cusp at the side
+      g.appendChild(mk("path", {d: "M577 303.5C530 282 466 305 463 381L435 381L435 425C380 440 335 560 367 627", fill: "none", stroke: GOLD, "stroke-width": 4.4, "stroke-linejoin": "miter"}));
+      g.appendChild(mk("path", {d: "M576 309C531 293 474 312 471.5 389L443.5 389L443.5 431C391 449 347 562 371 622", fill: "none", stroke: GOLD, "stroke-width": 2.1, "stroke-linejoin": "miter"}));
+      path(ribbon(smooth([[584, 306.5], [574, 302], [562, 298]], 6), prof([[0, .4], [1, 4.4]])), GOLD);
+      // top fleur: big side petal, small petal (wine)
+      path(ribbon(smooth([[622, 224], [611, 211], [598, 202], [586, 199], [576, 204], [573, 213], [576, 221], [581, 226]], 8), prof([[0, 2.5], [.25, 8], [.45, 10.5], [.62, 9.5], [.8, 6.5], [.92, 4], [1, 1]])), WINE);
+      circ(601, 236, 4.6, WINE);
+      path(ribbon(smooth([[599, 237.5], [608, 246], [618, 262]], 8), prof([[0, 8.6], [.5, 4.6], [1, .8]])), WINE);
+      // top fleur: two olive scrolls, a dot, and the hanging teardrop inside the frame
+      circ(567.5, 262.5, 4, GOLD);
+      path(ribbon(smooth([[567, 262], [568, 252], [576, 245], [588, 244], [600, 251], [609, 265], [614, 288], [616, 305], [617, 318]], 8), prof([[0, 7], [.12, 7.6], [.3, 8.4], [.5, 6.4], [.75, 3.4], [1, .6]])), GOLD);
+      circ(595.5, 279, 4.2, GOLD);
+      path(ribbon(smooth([[594.5, 281], [597, 274], [604, 275], [610, 288], [613, 302], [614, 315]], 8), prof([[0, 7.4], [.25, 6], [.6, 3], [1, .5]])), GOLD);
+      circ(530, 265, 5.6, GOLD);
+      path(ribbon(smooth([[604.5, 321], [603.5, 328], [601.5, 334]], 6), prof([[0, .8], [1, 7.6]])), GOLD);
+      circ(600.5, 339, 6.3, GOLD);
+      // side fleur: big side petal and small petal (wine)
+      path(ribbon(smooth([[333, 622], [324, 614], [312, 604], [303, 592], [300, 580], [304, 570], [312, 566], [321, 567]], 8), prof([[0, 2.5], [.25, 8], [.45, 10], [.62, 9], [.8, 6.4], [.92, 4], [1, 1]])), WINE);
+      circ(329, 600, 4.1, WINE);
+      path(ribbon(smooth([[330, 602], [336, 610], [343, 618.5]], 8), prof([[0, 7.6], [1, .8]])), WINE);
+      // side fleur: olive scrolls inside the frame
+      path(ribbon(smooth([[374, 611], [375, 595], [379, 578], [387, 563], [398, 553], [406, 552], [410.5, 558]], 8), prof([[0, .8], [.3, 4.6], [.6, 6], [.85, 6.4], [1, 5]])), GOLD);
+      circ(410, 560, 3.2, GOLD);
+      circ(392.5, 603, 3.9, GOLD);
+      path(ribbon(smooth([[391, 605.5], [388, 612], [387, 619], [388.5, 626.5]], 6), prof([[0, 6.6], [.5, 3.6], [1, .8]])), GOLD);
+      return g;
     }
-    rosette(0, -73.5, 3.6);
-
-    // crest palmette and bead finial
-    const crest = cubic([0, -77.5], [0, -89], [0, -101], [0, -115]);
-    add(leaf(crest, 7.5, 2)); add(vein(crest));
-    dot(0, -120, 1.8); dot(0, -124.6, 1.15); dot(0, -128.2, .7);
-    // base shell: a fan of tapered rays with a scalloped edge, then a pendant drop
-    const tips = [];
-    for (let k = -3; k <= 3; k++) {
-      const ang = (90 + k * 14) * Math.PI / 180, len = 15 - Math.abs(k) * .8;
-      const p0 = [0, 78.5], p1 = [Math.cos(ang) * len, 78.5 + Math.sin(ang) * len];
-      tips.push(p1);
-      add(ribbon(cubic(p0, [p0[0] + (p1[0]-p0[0])*.33, p0[1] + (p1[1]-p0[1])*.33], [p0[0] + (p1[0]-p0[0])*.66, p0[1] + (p1[1]-p0[1])*.66], p1, 12), prof([[0, .3], [.55, 1.5], [1, .35]])));
+    // pieces on the centre lines, drawn once and mirrored
+    function topAxis(){
+      const g = mk("g", {});
+      g.appendChild(mk("path", {fill: WINE, d: spear([[137, 0], [143, 3], [150, 7.5], [157, 10], [163, 10.5], [168, 12.5], [174, 16], [179, 14.8], [185, 12.6], [189, 11.6], [192, 8], [196, 5.5], [205, 4.6], [230, 3.8], [260, 3.2], [290, 2.6], [302, 1.6], [304, 0]], "y", CX)}));
+      g.appendChild(mk("path", {fill: "#F3DCD8", opacity: ".75", d: ribbon(smooth([[CX, 152], [CX, 168], [CX, 186]], 6), prof([[0, 0], [.45, 3], [1, 0]]))}));
+      g.appendChild(mk("path", {fill: WINE, d: spear([[305, 0], [312, 4], [320, 7], [325, 8], [330, 6.5], [334, 3.5], [337.5, 0]], "y", CX)}));
+      g.appendChild(mk("path", {fill: WINE, d: spear([[342, 0], [348, 3.5], [356, 5.5], [363, 5.3], [370, 3.8], [376, 1.8], [380, 0]], "y", CX)}));
+      return g;
     }
-    let edge = "M" + f(tips[0][0]) + " " + f(tips[0][1]);
-    for (let i = 1; i < tips.length; i++) { const a = tips[i-1], b = tips[i]; edge += "Q" + f((a[0]+b[0])/2) + " " + f((a[1]+b[1])/2 + 2.6) + " " + f(b[0]) + " " + f(b[1]); }
-    frame.appendChild(mk("path", {d: edge, fill: "none", stroke: "url(#roseGold)", "stroke-width": ".7", "stroke-linecap": "round"}));
-    dot(0, 98.5, 1.7); dot(0, 103, 1.1); dot(0, 106.6, .7);
-
-    // interlaced initials, centred on their real ink (not the font's line box)
-    const M = $("iniM"), G = $("iniG"), grp = $("monoInit");
-    function placeInitials(){
-      const c = document.createElement("canvas").getContext("2d");
-      if (!c || !c.measureText) return;
-      c.font = '80px "Imperial Script", "Pinyon Script", cursive';
-      const ink = ch => { const m = c.measureText(ch); return {l: -m.actualBoundingBoxLeft, r: m.actualBoundingBoxRight, t: -m.actualBoundingBoxAscent, b: m.actualBoundingBoxDescent}; };
-      const m = ink("M"), g = ink("G");
-      if (!(m.r - m.l > 0) || !(g.r - g.l > 0)) return;
-      const gx = m.l + (m.r - m.l) * .46 - g.l;      // G's left edge starts at M's middle, so the letters weave
-      const gy = (m.b - m.t) * .16;                   // and G sits a little lower
-      const L = Math.min(m.l, gx + g.l), R = Math.max(m.r, gx + g.r), T = Math.min(m.t, gy + g.t), B = Math.max(m.b, gy + g.b);
-      const s = Math.min(90 / (R - L), 116 / (B - T));
-      M.setAttribute("x", "0"); M.setAttribute("y", "0");
-      G.setAttribute("x", f(gx)); G.setAttribute("y", f(gy));
-      grp.setAttribute("transform", `scale(${s.toFixed(3)}) translate(${f(-(L + R) / 2)} ${f(-(T + B) / 2)})`);
+    function sideAxis(){
+      const g = mk("g", {});
+      g.appendChild(mk("path", {fill: WINE, d: spear([[272, 0], [276, 4], [280, 8.5], [284, 10.5], [287, 12], [290, 11], [293, 9], [296, 5.5], [300, 4], [320, 3], [338, 2.2], [341, 0]], "x", CY)}));
+      g.appendChild(mk("path", {fill: "#F3DCD8", opacity: ".7", d: ribbon(smooth([[284, CY], [300, CY], [322, CY]], 6), prof([[0, 0], [.3, 2.4], [1, 0]]))}));
+      g.appendChild(mk("path", {fill: WINE, d: spear([[345, 0], [349, 4.5], [352, 5.5], [355, 4], [358, 0]], "x", CY)}));
+      g.appendChild(mk("circle", {cx: 262, cy: CY, r: 4.6, fill: WINE}));
+      return g;
     }
-    placeInitials();
-    if (document.fonts && document.fonts.load) document.fonts.load('80px "Imperial Script"').then(placeInitials).catch(() => {});
+    const MX = "matrix(-1 0 0 1 1254 0)", MY = "matrix(1 0 0 -1 0 1254)", MXY = "matrix(-1 0 0 -1 1254 1254)";
+    function frame(){
+      const root = mk("g", {filter: "url(#press)"});
+      for (const t of [null, MX, MY, MXY]) { const q = quarter(); if (t) q.setAttribute("transform", t); root.appendChild(q); }
+      for (const t of [null, MY]) { const a = topAxis(); if (t) a.setAttribute("transform", t); root.appendChild(a); }
+      for (const t of [null, MX]) { const a = sideAxis(); if (t) a.setAttribute("transform", t); root.appendChild(a); }
+      return root;
+    }
+  
+    /* ---------- M G traced from the couple's photo, centred in the frame ---------- */
+    const MG_PATH = "M235.343 129.26C234.402 127.123 234.609 124.016 234.545 121.682C234.371 115.303 234.365 108.343 236.824 102.343C237.587 100.479 238.624 98.42 239.96 96.898C240.887 95.842 242.571 95.461 242.512 93.906C241.653 93.19 235.035 95.395 231.436 95.023C226.584 94.522 221.83 92.774 216.934 92.737C214.695 92.72 213.629 93.433 211.674 94.106C206.566 95.865 203.398 97.548 200.205 101.994C198.061 104.979 196.235 107.029 197.208 111.133C198.694 117.4 203.755 121.34 210.196 120.583C213.29 120.22 219.035 117.803 219.008 113.947C216.796 114.832 216.6 118.486 212.232 119.169C201.47 120.851 196.622 110.164 202.817 101.944C208.458 94.461 218.794 95.33 226.834 96.852C228.963 97.255 231.747 97.261 233.67 98.189C233.504 99.154 231.814 100.75 231.138 101.694C229.232 104.358 227.417 107.052 225.998 110.015C222.313 117.709 220.666 126.069 216.269 133.434C215.71 134.371 215.663 135.691 215.104 136.695C212.894 140.66 209.872 144.56 206.752 147.815C201.37 153.427 190.346 155.543 185.754 147.882C182.159 141.887 184.185 132.887 188.947 128.089C193.13 123.874 199.069 122.236 203.686 126.852C206.973 130.139 205.203 133.068 206.302 136.56C207.998 135.754 207.717 132.109 207.267 130.499C205.844 125.396 202.148 123.056 197.129 122.355C192.453 121.702 187.936 125.179 185.122 128.39C183.983 129.688 181.653 131.032 180.965 132.583C177.714 139.906 180.452 148.924 187.431 152.969C191.693 155.439 197.155 155.199 201.704 153.756C219.169 148.215 222.034 128.634 227.353 113.732C228.769 109.766 230.795 105.331 233.57 102.185C233.34 105.992 228.47 114.514 228.324 119.61C228.2 123.933 228.203 128.215 228.25 132.544C228.294 136.495 228.166 139.769 226.813 143.532C226.24 145.127 224.789 147.531 225.749 149.186C228.69 154.254 233.634 144.127 234.328 141.976C238.282 129.713 242.218 118.253 250.631 108.273C252.016 106.629 255.638 100.563 257.359 100.215C256.392 103.313 253.72 105.965 252.244 108.867C248.484 116.257 244.902 124.529 243.388 132.656C242.66 136.561 243.015 140.984 243.909 144.83C244.321 146.599 245.615 148.731 245.63 150.513C245.639 151.626 244.514 152.639 243.972 153.538C242.592 155.831 242.191 159.134 240.548 161.128C238.033 160.978 234.008 157.483 231.187 156.604C221.316 153.528 208.057 157.165 209.254 169.744C210.207 179.76 223.76 181.6 231.151 178.259C232.387 177.701 237.057 173.624 237.682 173.717C238.965 173.908 239.588 177.357 239.552 178.39C239.411 182.425 236.81 179.399 235.87 181.287C235.111 182.813 237.07 183.943 238.343 183.539C240.165 182.959 241.024 180.802 241.356 179.104C241.883 176.415 239.909 174.552 239.363 172.154C239.044 170.749 240.367 169.164 240.824 167.917C241.188 166.922 241.283 165.839 242.121 165.191C249.344 167.031 246.433 171.34 249.787 175.979C254.018 181.832 261.817 183.5 268.651 182.711C276.479 181.808 283.953 177.569 289.165 171.694C291.348 169.234 293.035 166.441 294.576 163.553C295.02 162.723 295.603 160.954 296.831 161.278C301.955 162.63 309.158 168.233 306.763 174.324C305.915 176.48 303.074 178.659 300.625 178.06C299.523 177.791 297.222 174.671 296.381 176.445C295.257 178.814 298.797 180.194 300.528 180.481C303.466 180.967 306.343 178.86 307.779 176.495C310.712 171.662 308.17 165.354 303.558 162.596C302.382 161.893 297.682 159.936 297.187 159.011C296.63 157.97 298.188 154.733 298.61 153.674C299.21 152.166 307.667 154.424 309.593 154.546C318.465 155.105 329.356 147.498 327.434 137.635C326.369 132.167 322.138 128.723 316.608 128.801C312.728 128.855 308.111 133.229 309.524 137.327C309.842 138.249 311.475 140.141 312.254 138.44C312.599 137.689 311.725 136.572 311.683 135.768C311.567 133.56 313.545 131.144 315.78 130.761C321.546 129.775 325.247 133.741 325.751 139.211C326.965 152.406 307.713 155.638 300.209 150.791C298.935 149.969 300.951 145.448 301.266 144.191C302.102 140.852 303.151 136.936 305.318 134.199C307.136 131.903 309.72 130.371 311.321 127.864C312.296 126.338 313.627 123.37 311.081 122.482C308.333 121.524 305.11 125.032 303.594 126.884C301.832 129.037 299.168 133.195 298.115 135.696C297.623 136.865 297.743 138.282 296.914 139.341C296.506 139.864 295.622 139.788 295.077 140.179C293.642 141.209 292.624 142.672 291.21 143.717C287.549 146.423 282.809 147.143 280.072 142.715C278.025 139.404 278.144 134.438 278.51 130.729C278.62 129.612 278.448 127.501 279.326 126.681C280.23 125.836 288.703 125.306 290.656 124.84C300.918 122.39 318.531 112.465 314.526 99.455C311.509 89.652 298.247 93.526 291.91 96.887C290.875 97.436 286.827 101.042 286.408 101.047C284.801 101.065 282.974 99.781 281.449 99.365C277.867 98.385 273.145 98.279 269.82 99.998C268.431 100.715 266.482 100.979 266.122 102.736C267.538 103.069 269.294 101.26 270.773 100.893C275.631 99.686 281.704 99.285 285.628 103.085C285.177 104.765 281.797 107.397 280.642 109.233C278.48 112.671 276.461 116.259 274.609 119.876C274.016 121.034 274.179 122.456 273.378 123.438C265.35 123.583 261.369 115.938 262.364 108.939C262.619 107.152 264.349 106.029 264.526 104.37C262.978 104.747 262.733 106.558 261.954 107.763C258.696 112.804 261.126 119.215 265.722 122.43C266.803 123.186 271.432 124.988 271.7 125.859C272.272 127.722 271.201 130.189 271.205 132.11C271.215 137.472 273.077 142.94 277.324 146.436C280.602 149.133 285.857 149.551 289.604 147.767C291.184 147.015 292.802 144.855 294.527 144.8C294.705 146.521 293.27 148.359 292.634 149.939C292.089 151.296 291.692 155.392 290.329 156.092C289.034 156.757 285.67 154.714 284.393 154.256C282.178 153.462 279.091 152.993 277.211 151.537C273.241 148.463 274.067 145.924 267.011 144.032C263.436 143.073 259.476 143.27 255.95 144.359C254.718 144.739 251.168 147.309 250.47 145.844C248.868 142.482 249.583 137.249 249.868 133.67C250.79 122.132 254.786 109.415 261.481 99.91C264.872 95.095 271.77 87.311 278.546 90.416C280.115 91.134 279.795 92.684 280.862 93.657C284.394 91.934 279.075 87.58 275.585 87.504C269.34 87.369 263.848 91.758 259.207 95.407C252.575 100.621 245.665 109.677 241.758 117.119C240.233 120.025 238.643 122.836 237.36 125.867C236.901 126.951 236.403 128.792 235.343 129.26ZM298.646 107.629C295.98 106.713 293.889 111.817 294.333 113.931C294.824 116.267 296.869 117.029 298.491 118.368C297.339 120.94 287.555 123.1 284.737 123.489C283.409 123.672 281.497 124.234 280.344 123.545C280.04 120.995 282.087 117.976 283.245 115.788C286.996 108.694 291.737 103.21 298.496 98.879C301.278 97.096 307.458 94.191 310.07 97.848C314.097 103.487 307.673 111.985 302.738 114.744C300.385 116.06 296.512 116.105 296.067 112.59C295.775 110.285 298.615 109.288 298.646 107.629ZM214.329 104.106C215.725 105.327 217.484 105.917 218.419 107.675C219.072 108.904 218.833 111.357 219.715 112.108C221.938 109.306 217.992 102.785 214.329 104.106ZM310.086 125.452C310.818 126.999 308.284 129.295 306.98 129.963C306.628 128.522 308.687 125.805 310.086 125.452ZM230.945 140.134C231.705 141.823 229.68 147.019 228.042 147.87C226.628 145.793 229.41 141.627 230.945 140.134ZM273.098 150.395C270.991 151.261 267.306 150.026 264.829 150.505C259.398 151.556 258.174 153.213 255.005 154.088C253.196 154.588 250.49 149.042 251.593 147.696C254.693 143.916 264.789 144.817 268.701 146.718C270.241 147.466 272.748 148.601 273.098 150.395ZM271.588 157.135C271.499 157.118 265.837 159.797 263.694 159.855C262.245 159.895 254.512 157.863 255.717 155.646C256.275 154.619 258.573 153.773 259.614 153.355C262.651 152.136 272.01 151.023 274.708 153.25C275.931 154.26 275.448 157.995 275.287 159.398C274.38 167.298 264.365 170.609 257.724 169.777C256.071 169.57 249.154 167.748 249.282 165.847C249.392 164.213 250.386 159.484 252.237 158.962C253.295 158.664 254.787 160.007 255.716 160.425C258.193 161.538 260.42 162.041 263.138 162.152C265.811 162.262 271.982 160.795 271.588 157.135ZM246.65 152.559C247.227 152.961 251.118 157.429 251.101 157.873C251.045 159.28 249.373 160.97 248.719 162.185C248.309 162.95 248.064 165.411 247.026 165.477C246.324 165.521 245.418 164.711 244.843 164.365C244.171 163.963 242.911 163.483 242.625 162.698C242.063 161.159 245.209 153.105 246.65 152.559ZM278.75 154.456C280.129 154.373 289.183 157.82 289.5 159.006C289.699 159.751 286.01 166.917 285.306 167.72C278.401 175.591 272.573 181.54 261.018 180.035C257.149 179.532 247.857 174.697 249.709 169.748C252.015 169.806 254.66 171.486 257.015 171.964C264.242 173.432 273.655 172.213 277.13 164.59C279.063 160.35 278.068 156.123 278.75 154.456ZM237.737 169.79C233.404 168.306 229.963 163.192 224.666 165.983C223.701 166.492 222.778 167.599 222.667 168.717C222.612 169.277 222.768 169.933 223.13 170.374C224.489 172.027 225.369 167.341 228.272 167.391C229.97 167.42 237.679 170.558 236.277 172.794C229.957 182.868 208.713 179.417 210.848 165.46C212.836 152.469 233.493 156.191 239.719 163.252C240.835 164.517 238.947 169.006 237.737 169.79Z";
+    const MG_CX = 253.54, MG_CY = 135.63, MG_SCALE = 2.75;
+    function initials(){
+      // the pressed-paper filter sits outside the scaling so its shading stays as fine as on the frame
+      const outer = mk("g", {filter: "url(#pressFine)"});
+      const g = mk("g", {transform: `translate(${CX} ${CY}) scale(${MG_SCALE}) translate(${-MG_CX} ${-MG_CY})`});
+      g.appendChild(mk("path", {d: MG_PATH, fill: "url(#inkT)", "fill-rule": "evenodd"}));
+      outer.appendChild(g);
+      return outer;
+    }
+    $("monogram").append(frame(), initials());
   })();
 
   /* ---------- the veil ---------- */
