@@ -505,32 +505,46 @@ td.yes{color:#5F7351}td.no{color:#9E3D4C}
     const mirror = pts => pts.map(([x, y]) => [-x, y]);
 
     // engraved C-scroll: a hollow double-line band that closes into a solid spiral
-    const scroll = (pts, w) => ribbon(pts, prof([[0, .5], [.14, w], [.5, w*.82], [.74, 1.05], [1, .22]])) + " " +
-                               ribbon(pts, prof([[0, 0], [.08, 0], [.2, w*.5], [.44, w*.38], [.58, 0], [1, 0]]));
-    // acanthus leaf: scalloped outline, hollow centre, fine vein
-    const leaf = (pts, w, lobes) => ribbon(pts, t => .25 + w * Math.pow(Math.sin(Math.PI * t), .85) * (.7 + .3 * Math.abs(Math.cos(t * Math.PI * lobes)))) + " " +
-                                    ribbon(pts, t => t < .1 || t > .8 ? 0 : w * .5 * Math.pow(Math.sin(Math.PI * (t - .1) / .7), 1.2));
-    const vein = pts => ribbon(pts, prof([[0, .55], [.6, .3], [.8, 0], [1, 0]]));
-    const tendril = (pts, w) => ribbon(pts, prof([[0, w], [.55, w*.75], [1, .14]]));
+    const K = 1.2;   // overall line weight
+    const scroll = (pts, w) => (w *= K, ribbon(pts, prof([[0, .5], [.14, w], [.5, w*.82], [.74, 1.15], [1, .25]])) + " " +
+                               ribbon(pts, prof([[0, 0], [.08, 0], [.2, w*.5], [.44, w*.38], [.58, 0], [1, 0]])));
+    // acanthus leaf: full scalloped outline, hollow centre, fine vein
+    const leaf = (pts, w, lobes) => (w *= K, ribbon(pts, t => .3 + w * Math.pow(Math.sin(Math.PI * Math.min(1, t * 1.08)), .7) * (.66 + .34 * Math.abs(Math.cos(t * Math.PI * lobes)))) + " " +
+                                    ribbon(pts, t => t < .1 || t > .8 ? 0 : w * .48 * Math.pow(Math.sin(Math.PI * (t - .1) / .7), 1.1)));
+    const vein = pts => ribbon(pts, prof([[0, .6], [.6, .32], [.8, 0], [1, 0]]));
+    const tendril = (pts, w) => (w *= K, ribbon(pts, prof([[0, w], [.55, w*.75], [1, .16]])));
+    // small six-petal rosette that hides the joints, like a jewel set in the frame
+    const rosette = (x, y, r) => {
+      for (let i = 0; i < 6; i++) {
+        const a = i * 60 * Math.PI / 180, cx = x + Math.cos(a) * r * .62, cy = y + Math.sin(a) * r * .62;
+        frame.appendChild(mk("ellipse", {cx: f(cx), cy: f(cy), rx: f(r * .34), ry: f(r * .58), transform: `rotate(${(i * 60 + 90)} ${f(cx)} ${f(cy)})`, fill: "url(#roseGold)"}));
+      }
+      frame.appendChild(mk("circle", {cx: f(x), cy: f(y), r: f(r * .42), fill: "#FFF8F5"}));
+      dot(x, y, r * .26);
+    };
 
     const half = [];   // [kind, centre-line, width, lobes] for the left half
     // side cartouche: two engraved C-scrolls, a scalloped leaf between them, fine tendrils
     half.push(["scroll", curl(cubic([-54, -6], [-66, -8], [-77, -18], [-74, -33]), 7, 1.15, 1), 3.4]);
     half.push(["scroll", curl(cubic([-54, 6], [-66, 8], [-77, 18], [-74, 33]), 7, 1.15, -1), 3.4]);
-    half.push(["leaf", curl(cubic([-55, 0], [-67, -3], [-81, -4], [-96, 2]), 3, .8, -1), 6.5, 3]);
+    half.push(["leaf", curl(cubic([-56, 0], [-66, -4], [-79, -5], [-91, 1]), 3, .85, -1), 8, 3]);
     half.push(["tendril", curl(cubic([-66, -14], [-74, -13], [-83, -17], [-87, -25]), 3.2, 1, 1), 1.15]);
     half.push(["tendril", curl(cubic([-66, 14], [-74, 13], [-83, 17], [-87, 25]), 3.2, 1, -1), 1.15]);
     // shoulders
     half.push(["scroll", curl(cubic([-36, -56], [-48, -62], [-60, -68], [-64, -84]), 6, 1.1, 1), 3]);
-    half.push(["leaf", curl(cubic([-41, -60], [-55, -58], [-70, -60], [-82, -68]), 2.6, .8, 1), 5.5, 2.5]);
+    half.push(["leaf", curl(cubic([-40, -59], [-52, -58], [-64, -60], [-75, -68]), 2.6, .85, 1), 7, 2.5]);
     half.push(["scroll", curl(cubic([-36, 56], [-48, 62], [-58, 70], [-61, 86]), 6, 1.1, -1), 3]);
-    half.push(["leaf", curl(cubic([-41, 60], [-55, 59], [-69, 62], [-80, 70]), 2.6, .8, -1), 5.5, 2.5]);
-    // crest
+    half.push(["leaf", curl(cubic([-40, 59], [-52, 58], [-64, 61], [-74, 69]), 2.6, .85, -1), 7, 2.5]);
+    // small curls that hug the oval between the side cartouche and the shoulders
+    half.push(["tendril", curl(cubic([-53, -17], [-58, -26], [-58, -36], [-54, -44]), 2.6, 1, -1), 1]);
+    half.push(["tendril", curl(cubic([-53, 17], [-58, 26], [-58, 36], [-54, 44]), 2.6, 1, 1), 1]);
+    // crest: a scroll, a leaf, and a short fleur leaf beside the centre palmette
     half.push(["scroll", curl(cubic([-3, -73], [-10, -84], [-22, -89], [-33, -85]), 5, 1.1, -1), 2.8]);
-    half.push(["leaf", curl(cubic([-2, -78], [-5, -92], [-13, -101], [-25, -105]), 2.4, .8, -1), 5, 2.5]);
+    half.push(["leaf", curl(cubic([-2, -78], [-5, -92], [-13, -101], [-25, -105]), 2.4, .85, -1), 6, 2.5]);
+    half.push(["leaf", curl(cubic([-1, -84], [-4, -92], [-7, -98], [-12, -103]), 1.8, .8, -1), 3.6, 1.5]);
     // base
     half.push(["scroll", curl(cubic([-5, 72], [-12, 81], [-22, 86], [-32, 83]), 5, 1.1, 1), 2.8]);
-    half.push(["leaf", curl(cubic([-7, 76], [-15, 85], [-25, 91], [-36, 93]), 2.4, .8, 1), 5, 2.5]);
+    half.push(["leaf", curl(cubic([-7, 76], [-15, 85], [-25, 91], [-36, 93]), 2.4, .85, 1), 6, 2.5]);
 
     // oval: fine outer hairline, main ring, inner ring and a ring of tiny beads
     [[56.5, 74.5, .35], [54, 72, 1.5], [50.5, 68.5, .5]].forEach(([rx, ry, w]) =>
@@ -544,12 +558,17 @@ td.yes{color:#5F7351}td.no{color:#9E3D4C}
         else if (kind === "leaf") { add(leaf(P, w, lobes)); add(vein(P)); }
         else add(tendril(P, w));
       }
-      // little bead trios beside the side leaves and shoulders
-      [[-62, -24, .9], [-62, 24, .9], [-30, -64, .8], [-30, 64, .8]].forEach(([x, y, r]) => dot(side === mirror ? -x : x, y, r));
+      // beads beside the side leaves, rosettes over the joints
+      const sx = x => side === mirror ? -x : x;
+      [[-63, -23, .95], [-63, 23, .95], [-68, -50, .8], [-68, 50, .8]].forEach(([x, y, r]) => dot(sx(x), y, r));
+      rosette(sx(-55.5), 0, 4.6);
+      rosette(sx(-37.5), -58, 3.4);
+      rosette(sx(-37.5), 58, 3.4);
     }
+    rosette(0, -73.5, 3.6);
 
     // crest palmette and bead finial
-    const crest = cubic([0, -75], [0, -88], [0, -101], [0, -115]);
+    const crest = cubic([0, -77.5], [0, -89], [0, -101], [0, -115]);
     add(leaf(crest, 7.5, 2)); add(vein(crest));
     dot(0, -120, 1.8); dot(0, -124.6, 1.15); dot(0, -128.2, .7);
     // base shell: a fan of tapered rays with a scalloped edge, then a pendant drop
@@ -577,7 +596,7 @@ td.yes{color:#5F7351}td.no{color:#9E3D4C}
       const gx = m.l + (m.r - m.l) * .46 - g.l;      // G's left edge starts at M's middle, so the letters weave
       const gy = (m.b - m.t) * .16;                   // and G sits a little lower
       const L = Math.min(m.l, gx + g.l), R = Math.max(m.r, gx + g.r), T = Math.min(m.t, gy + g.t), B = Math.max(m.b, gy + g.b);
-      const s = Math.min(78 / (R - L), 100 / (B - T));
+      const s = Math.min(90 / (R - L), 116 / (B - T));
       M.setAttribute("x", "0"); M.setAttribute("y", "0");
       G.setAttribute("x", f(gx)); G.setAttribute("y", f(gy));
       grp.setAttribute("transform", `scale(${s.toFixed(3)}) translate(${f(-(L + R) / 2)} ${f(-(T + B) / 2)})`);
