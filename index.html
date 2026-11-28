@@ -83,13 +83,12 @@ a{color:inherit}
 .veil::before{content:"";position:absolute;inset:0;background:linear-gradient(115deg,transparent 30%,rgba(255,255,255,.55) 46%,transparent 60%);background-size:250% 100%;animation:sheen 6s ease-in-out infinite;pointer-events:none}
 @keyframes sheen{0%,100%{background-position:110% 0}50%{background-position:-10% 0}}
 .veil-names{font-family:var(--f-script);font-size:clamp(2.4rem,9vw,3.2rem);line-height:1.1;color:var(--ink)}
-.veil-date{font-family:var(--f-label);font-size:.72rem;letter-spacing:.34em;color:var(--mist)}
-.seal{width:96px;height:96px;filter:drop-shadow(0 6px 10px rgba(110,50,60,.28));transition:transform .5s cubic-bezier(.3,1.6,.5,1)}
-.veil:hover .seal{transform:scale(1.05) rotate(-4deg)}
+.seal{width:min(170px,46vw);height:auto;aspect-ratio:200/252;overflow:visible;filter:drop-shadow(0 4px 10px rgba(128,80,90,.18));transition:transform .6s cubic-bezier(.3,1.4,.5,1)}
+.veil:hover .seal{transform:scale(1.04)}
 .veil-hint{display:flex;align-items:center;gap:.7rem}
 .veil-hint::before,.veil-hint::after{content:"";width:26px;height:.5px;background:var(--rose)}
 .veil.lift{transform:translateY(-55%) scaleY(.6);opacity:0;filter:blur(6px);pointer-events:none}
-.veil.lift .seal{transform:scale(1.25) rotate(8deg);opacity:0;transition:transform .5s ease,opacity .45s ease}
+.veil.lift .seal{transform:scale(1.15);opacity:0;transition:transform .6s ease,opacity .5s ease}
 .scroll-hint{position:relative;z-index:3;margin:3rem auto 0;display:flex;flex-direction:column;align-items:center;gap:.6rem}
 .scroll-hint i{display:block;width:.5px;height:42px;background:linear-gradient(var(--rose),transparent);transform-origin:top;animation:drop 2.6s ease-in-out infinite}
 @keyframes drop{0%,100%{transform:scaleY(.25)}50%{transform:scaleY(1)}}
@@ -261,19 +260,56 @@ td.yes{color:#5F7351}td.no{color:#9E3D4C}
     <button class="veil" id="veil" type="button" aria-label="Open the invitation">
       <span class="label">You are warmly invited</span>
       <span class="veil-names">Mohamed &amp; Ghada</span>
-      <svg class="seal" viewBox="-50 -50 100 100" aria-hidden="true">
+      <svg class="seal" viewBox="-100 -128 200 252" aria-hidden="true">
         <defs>
-          <radialGradient id="wax" cx="35%" cy="30%" r="80%">
-            <stop offset="0" stop-color="#DDB0B3"/><stop offset=".45" stop-color="#B47680"/><stop offset="1" stop-color="#7A3F4B"/>
-          </radialGradient>
+          <linearGradient id="roseGold" x1="0" y1="0" x2="1" y2="1">
+            <stop offset="0" stop-color="#8E5A60"/><stop offset=".32" stop-color="#C4968A"/><stop offset=".5" stop-color="#E4C0AB"/><stop offset=".68" stop-color="#B9847C"/><stop offset="1" stop-color="#7E4B54"/>
+          </linearGradient>
+          <g id="monoHalf" fill="none" stroke="url(#roseGold)" stroke-linecap="round" stroke-linejoin="round">
+            <!-- side cartouche: two C-scrolls and an acanthus leaf -->
+            <path d="M-57-12C-70-16-80-30-76-44C-73-54-61-55-59-47C-57-41-64-38-67-42" stroke-width="1.3"/>
+            <path d="M-57 12C-70 16-80 30-76 44C-73 54-61 55-59 47C-57 41-64 38-67 42" stroke-width="1.3"/>
+            <path d="M-58 0C-66-7-76-6-86 0C-76 6-66 7-58 0Z" stroke-width="1"/>
+            <path d="M-61 0H-80" stroke-width=".5"/>
+            <path d="M-70-22C-78-18-80-10-77-5M-70 22C-78 18-80 10-77 5" stroke-width=".7"/>
+            <!-- upper corner flourish -->
+            <path d="M-44-60C-56-66-66-78-60-88C-56-95-46-92-47-85C-48-80-54-81-54-84" stroke-width="1.2"/>
+            <path d="M-46-64C-56-60-64-62-71-69C-62-71-54-70-46-64Z" stroke-width=".8"/>
+            <!-- lower corner flourish -->
+            <path d="M-44 60C-58 64-70 76-64 88C-60 95-49 93-50 86C-51 81-57 82-57 85" stroke-width="1.2"/>
+            <path d="M-46 64C-56 60-64 62-71 69C-62 71-54 70-46 64Z" stroke-width=".8"/>
+            <!-- crest scrolls -->
+            <path d="M0-82C-8-90-20-92-26-86C-31-81-26-74-20-77C-16-79-18-84-22-83" stroke-width="1.1"/>
+            <path d="M-5-88C-13-101-29-104-36-96C-40-91-37-86-32-88" stroke-width=".8"/>
+            <path d="M0-97C-6-101-12-101-16-97" stroke-width=".7"/>
+            <!-- base scrolls -->
+            <path d="M0 82C-8 88-20 90-26 84C-31 79-25 73-20 77C-17 79-19 83-22 82" stroke-width="1.1"/>
+            <path d="M-14 99C-22 104-30 102-34 96" stroke-width=".8"/>
+            <circle cx="-64" cy="-24" r="1" fill="url(#roseGold)" stroke="none"/>
+            <circle cx="-64" cy="24" r="1" fill="url(#roseGold)" stroke="none"/>
+          </g>
         </defs>
-        <path d="M2-45C18-47 31-39 39-28C47-16 47 0 44 13C41 27 30 39 16 44C2 48-14 47-27 40C-40 32-47 18-46 3C-46-12-40-26-29-36C-20-43-10-44 2-45Z" fill="url(#wax)"/>
-        <circle r="31" fill="none" stroke="#5E2B36" stroke-opacity=".28" stroke-width="1.4"/>
-        <circle r="28.5" fill="none" stroke="#fff" stroke-opacity=".3" stroke-width=".8"/>
-        <text y="9" text-anchor="middle" font-family="Gilda Display, Georgia, serif" font-size="24" letter-spacing="1" fill="#FFF1EF" fill-opacity=".9">M<tspan font-size="14" dy="-3" fill-opacity=".8"> &amp; </tspan><tspan dy="3">G</tspan></text>
-        <ellipse cx="-15" cy="-22" rx="12" ry="5" transform="rotate(-32 -15 -22)" fill="#fff" opacity=".22"/>
+        <!-- oval frame -->
+        <ellipse rx="58" ry="80" fill="rgba(255,253,251,.55)" stroke="url(#roseGold)" stroke-width="1.3"/>
+        <ellipse rx="54" ry="76" fill="none" stroke="url(#roseGold)" stroke-width=".5"/>
+        <use href="#monoHalf"/>
+        <use href="#monoHalf" transform="scale(-1 1)"/>
+        <!-- crest finial -->
+        <g fill="none" stroke="url(#roseGold)" stroke-linecap="round">
+          <path d="M0-84C-5-94-5-104 0-114C5-104 5-94 0-84Z" stroke-width="1"/>
+          <path d="M0-88V-108" stroke-width=".5"/>
+          <circle cy="-119" r="2.2" fill="url(#roseGold)" stroke="none"/>
+          <!-- base shell -->
+          <path d="M-14 98C-10 86 10 86 14 98C8 106-8 106-14 98Z" stroke-width="1"/>
+          <path d="M0 88V105M-6 89L-9 103M6 89L9 103M-11 92L-13 100M11 92L13 100" stroke-width=".5"/>
+          <circle cy="111" r="1.8" fill="url(#roseGold)" stroke="none"/>
+        </g>
+        <!-- intertwined initials -->
+        <g font-family="Imperial Script, Pinyon Script, cursive" font-size="74" text-anchor="middle" fill="#80505A">
+          <text x="-11" y="14">M</text>
+          <text x="13" y="34" fill="#9A6470">G</text>
+        </g>
       </svg>
-      <span class="veil-date">25 · 12 · 2026</span>
       <span class="label veil-hint">Tap to open</span>
     </button>
   </div>
